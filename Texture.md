@@ -18,6 +18,7 @@ bool сRender.RenderTextureBegin( UINT num_texture );
 ...
 void cRender.RenderTextureEnd();
 ```
+
 ### Параметры
 <dl>
   <dt>num_texture</dt><dd>Индекс текстуры.</dd>
@@ -30,10 +31,17 @@ void cRender.RenderTextureEnd();
 ```c++
 void cRender.SetTexture( UINT stage, UINT num_texture );
 ```
+### Параметры
 <dl>
   <dt>stage</dt><dd>Номер регистра (s#). Как правило, для шейдера</dd>
   <dt>num_texture</dt><dd>Индекс текстуры.</dd>
 </dl>
+
+# Очистка текстуры
+После каждого кадра отрисовки, нужно чистить текстуру.
+```c++
+void cRender.ClearTextures();
+```
 
 # Пример
 ```c++
@@ -54,12 +62,17 @@ HRESULT APIENTRY hEndScene( LPDIRECT3DDEVICE9 pDevice )
         render.RenderTextureEnd();
     }
 
-    return pEndScene( pDevice );
+    HRESULT hRet = pEndScene( pDevice );
+
+    // Очистка текстуры
+    render.ClearTextures();
+
+    return hRet;
 }
 
 void initRender()
 {
-	// Создание текстуры размерами 1920x1080
+    // Создание текстуры размерами 1920x1080
     renderTexture = render.CreateTexture( 1920, 1080 );
 }
 
