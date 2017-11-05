@@ -33,7 +33,7 @@ void cRender.SetPixelShader( UINT num_ps );
 </dl>
 
 # Пример
-Применяется шейдер к текстурам при рисовании на [[вершинный буфер|VertexBuffer]].
+Применяется шейдер к [[текстурам|Texture]] при рисовании на [[вершинный буфер|VertexBuffer]].
 ```c++
 cRender render;
 
