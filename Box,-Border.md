@@ -1,7 +1,7 @@
 # Box
 Рисование плоскости:
 ```c++ 
-void DrawBox( float x, float y, float width, float height, DWORD color );
+void cRender.DrawBox( float x, float y, float width, float height, DWORD color );
 ```
 ### Параметры
 <dl>
@@ -15,7 +15,7 @@ void DrawBox( float x, float y, float width, float height, DWORD color );
 # BoxBorder
 Рисование рамки:
 ```c++ 
-void DrawBorder( float x, float y, float width, float height, float size, DWORD Color );
+void cRender.DrawBorder( float x, float y, float width, float height, float size, DWORD Color );
 ```
 ### Параметры
 <dl>
