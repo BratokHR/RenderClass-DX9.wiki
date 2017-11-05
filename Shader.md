@@ -24,6 +24,7 @@ int cRender.CreatePixelShader( char *hlsl, char *function_name = "main" );
 Индекс шейдера в векторе класса.
 
 # Применение
+Применяется шейдер к [[текстурам|Texture]] при рисовании на [[вершинный буфер|VertexBuffer]].
 ```c++
 void cRender.SetPixelShader( UINT num_ps );
 ```
@@ -32,8 +33,18 @@ void cRender.SetPixelShader( UINT num_ps );
   <dt>num_ps </dt><dd>Индекс шейдера.</dd>
 </dl>
 
+# Передача параметров в шейдеры
+Параметры передаются в регистры c0-c12, в float4, т.е. грубо говоря один регистр - 4 параметра.
+```c++
+void cRender.SetConstantPixelShaderF( UINT reg, float par1, float par2 = 0, float par3 = 0, float par4 = 0 );
+```
+### Параметры
+<dl>
+  <dt>reg</dt><dd>Номер регистра.</dd>
+  <dt>par1 - par4</dt><dd>Параметры.</dd>
+</dl>
+
 # Пример
-Применяется шейдер к [[текстурам|Texture]] при рисовании на [[вершинный буфер|VertexBuffer]].
 ```c++
 cRender render;
 
