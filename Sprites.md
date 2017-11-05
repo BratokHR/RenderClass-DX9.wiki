@@ -1,6 +1,6 @@
 # Создание спрайта
 ```c++
-int CreateSprite( LPCVOID data, size_t szData, UINT width = 0, UINT height = 0 );
+int cRender.CreateSprite( LPCVOID data, size_t szData, UINT width = 0, UINT height = 0 );
 ```
 ### Параметры
 <dl>
@@ -17,7 +17,7 @@ int CreateSprite( LPCVOID data, size_t szData, UINT width = 0, UINT height = 0 )
 
 # Рисование спрайта
 ```c++
-void DrawSprite( float x, float y, UINT texture_num, D3DCOLOR Color = 0xFFFFFFFF );
+void cRender.DrawSprite( float x, float y, UINT texture_num, D3DCOLOR Color = 0xFFFFFFFF );
 ```
 ### Параметры
 <dl>
